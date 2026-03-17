@@ -1,0 +1,39 @@
+# DiplomaAuth — инструкции для Cursor AI
+
+## О проекте
+Система аутентификации на Laravel 12 / PHP 8.3 / MySQL (XAMPP) / Blade.
+Реализованы: регистрация, вход, выход, 2FA через email, сброс пароля, временная блокировка.
+
+---
+
+## Структура контроллеров
+
+- `app/Http/Controllers/Auth/RegisterController.php` — регистрация
+- `app/Http/Controllers/Auth/LoginController.php` — вход, счётчик попыток, бан
+- `app/Http/Controllers/Auth/TwoFactorController.php` — ввод 2FA-кода при входе
+- `app/Http/Controllers/Auth/PasswordResetController.php` — сброс пароля по email
+- `app/Http/Controllers/DashboardController.php` — кабинет, смена пароля, управление 2FA
+
+## Почтовые классы (app/Mail/)
+
+- `TwoFactorCodeMail` — 6-значный код при входе
+- `TwoFactorEnableMail` — ссылка подтверждения включения 2FA
+- `TwoFactorDisableMail` — ссылка подтверждения отключения 2FA
+- `PasswordResetMail` — ссылка сброса пароля
+
+## Шаблоны (resources/views/)
+
+- `layouts/app.blade.php` — единый лейаут, inline CSS
+- `auth/` — login, register, 2fa, forgot-password, reset-password
+- `dashboard.blade.php` — кабинет с тремя вкладками (профиль / пароль / 2FA)
+- `emails/` — HTML-письма
+
+---
+
+## Правила при изменении кода
+
+- Пароли всегда через `Hash::make()` / `Hash::check()`, никогда в открытом виде
+- После изменений в `.env` выполнять `php artisan config:clear`
+- Все текстовые сообщения пользователю — на русском языке
+- Валидация: и на клиенте (JS), и на сервере (Laravel Request validate)
+- Новый пароль не должен совпадать с текущим (проверяется через `Hash::check`)
